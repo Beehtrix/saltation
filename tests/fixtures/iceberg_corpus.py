@@ -1169,6 +1169,13 @@ CORPUS: list[CorpusEntry] = [
         "apply",
         "REST views/rename.",
     ),
+    CorpusEntry(
+        "alter_view_rename_existing",
+        "view",
+        "ALTER VIEW foo.v RENAME TO foo.w",
+        "invalid",
+        "Renaming onto an existing view is refused; the REST catalog returns 409.",
+    ),
     # =====================================================================
     # NEGATIVE — out-of-scope writes
     # =====================================================================

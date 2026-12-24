@@ -128,7 +128,11 @@ def rename_view(catalog: RestCatalog, source: Identifier, target: Identifier) ->
         "destination": {"namespace": list(target[:-1]), "name": target[-1]},
     }
     response = catalog._session.post(catalog.url("views/rename"), data=json.dumps(body))
-    response.raise_for_status()
+    if not response.ok:
+        raise DispatchError(
+            f"view rename {'.'.join(source)} -> {'.'.join(target)} failed: "
+            f"HTTP {response.status_code} {response.text}"
+        )
 
 
 def _commit(catalog: RestCatalog, view: View, updates: list[dict[str, Any]]) -> None:

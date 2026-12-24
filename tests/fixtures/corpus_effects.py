@@ -150,6 +150,7 @@ _QUOTED_GEO_REFUSALS = {
 # transpiled representation is checked as well.
 VIEW_DIALECTS = ("spark", "trino")
 VIEW_V = "CREATE VIEW foo.v AS SELECT id FROM foo.t"
+VIEW_W = "CREATE VIEW foo.w AS SELECT id FROM foo.t"
 
 
 def view_created(
@@ -609,6 +610,7 @@ EFFECTS: dict[str, Effect] = {
         },
         setup=(VIEW_V,),
     ),
+    "alter_view_rename_existing": v({}, setup=(VIEW_V, VIEW_W)),
     # --- data ops ---------------------------------------------------------
     "insert_values_single": t({"rows": [0, 1]}, base="pair", reapply=False),
     "insert_values_multi": t({"rows": [0, 2]}, base="pair", reapply=False),
